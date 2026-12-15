@@ -1,0 +1,14 @@
+# iMosque core data is confidential (course rule): never commit data
+data/
+*.gpkg
+*.gpkg.gz
+*.json.gz
+*.parquet
+out/*.zip
+__pycache__/
+.ipynb_checkpoints/
+*.pbf
+*.tif
+*.geojsonseq
+.env
+.neo4j_local_pass
