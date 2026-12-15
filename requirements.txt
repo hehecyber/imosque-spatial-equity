@@ -1,0 +1,15 @@
+pyspark==3.5.1
+graphframes==0.6          # Python wrapper; the JVM package graphframes:0.8.3-spark3.5-s_2.12 is pulled by sparkutil
+h3>=4.1
+pandas>=2.0
+pyarrow>=14
+numpy
+scipy
+scikit-learn
+geopandas
+shapely>=2
+rasterio
+pulp==2.9.0   # 4.x has a new API without LpVariable(cat=...)
+requests
+matplotlib
+folium
