@@ -64,6 +64,24 @@ for s in 01_ingest 02_lakehouse 03_graph_access 04_site_selection 05_validation 
 
 `python build_notebook.py` regenerates the notebook from `src/`. To load the graph into Neo4j, see `neo4j/load.cypher`.
 
+## Dashboard demo (FastAPI + React)
+
+`dashboard/` shows the pipeline results: prayer-desert map with the Top-25 waqf sites, method comparison, validation and benchmarks. It reads `dashboard/results/*.json`, so Spark is not needed. Requires Python 3.9+ and Node 22+.
+
+```bash
+python3 -m venv dashboard/.venv
+dashboard/.venv/bin/pip install -r dashboard/requirements.txt
+npm --prefix dashboard/web ci
+npm --prefix dashboard/web run build
+dashboard/.venv/bin/python -m uvicorn dashboard.api.main:app --port 8010
+```
+
+Open http://localhost:8010 (API docs at `/docs`). The map background needs internet access.
+
+- After a new pipeline run: `dashboard/.venv/bin/python dashboard/build_results.py <path to out/>`
+- Tests: `dashboard/.venv/bin/python -m pytest dashboard/api`
+- Frontend development: `npm --prefix dashboard/web run dev`, with the API running on port 8010
+
 ## Results (Colab run, 15 December 2026)
 
 Free Colab (2 vCPU, 12 GB RAM), PySpark 3.5.1 `local[*]`, GraphFrames 0.8.3. Greater Jakarta, H3 res 9, masjid only, r = 1 km unless noted.
