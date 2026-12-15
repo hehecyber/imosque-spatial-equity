@@ -1,0 +1,6 @@
+fastapi>=0.110
+uvicorn>=0.29
+# tests and build_results.py
+h3>=4.1
+httpx>=0.27
+pytest>=8

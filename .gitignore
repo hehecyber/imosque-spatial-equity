@@ -12,3 +12,9 @@ __pycache__/
 *.geojsonseq
 .env
 .neo4j_local_pass
+
+# dashboard
+dashboard/.venv/
+node_modules/
+dashboard/web/dist/
+.pytest_cache/
