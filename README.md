@@ -66,6 +66,8 @@ for s in 01_ingest 02_lakehouse 03_graph_access 04_site_selection 05_validation 
 
 ## Dashboard demo (FastAPI + React)
 
+Live: https://imosque-spatial-equity.vercel.app
+
 `dashboard/` shows the pipeline results: prayer-desert map with the Top-25 waqf sites, method comparison, validation and benchmarks. It reads `dashboard/results/*.json`, so Spark is not needed. Requires Python 3.9+ and Node 22+.
 
 ```bash
@@ -80,6 +82,7 @@ Open http://localhost:8010 (API docs at `/docs`). The map background needs inter
 
 - After a new pipeline run: `dashboard/.venv/bin/python dashboard/build_results.py <path to out/>`
 - Tests: `dashboard/.venv/bin/python -m pytest dashboard/api`
+- Deploy to Vercel: run `vercel deploy --prod` inside `dashboard/` (settings in `dashboard/vercel.json`)
 - Frontend development: `npm --prefix dashboard/web run dev`, with the API running on port 8010
 
 ## Results (Colab run, 15 December 2026)

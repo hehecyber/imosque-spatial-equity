@@ -1,0 +1,7 @@
+.venv
+.pytest_cache
+__pycache__
+web/node_modules
+web/dist
+api/test_main.py
+build_results.py
